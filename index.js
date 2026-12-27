@@ -1,16 +1,19 @@
-'use strict';
+import pkg from './package.json' with { type: 'json' };
 
-module.exports = {
-  name: require('./package').name,
+const { name } = pkg;
 
-  locals(options) {
-    let { name } = options.entity;
+function locals(options) {
+  let { name } = options.entity;
 
-    let encodedName = encodeURIComponent(name);
+  let encodedName = encodeURIComponent(name);
 
-    return {
-      name,
-      encodedName,
-    };
-  },
+  return {
+    name,
+    encodedName,
+  };
+}
+
+export {
+  locals,
+  name,
 };
