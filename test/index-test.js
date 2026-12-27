@@ -1,8 +1,7 @@
-'use strict';
 
 const { describe } = require('./helpers/mocha');
 const { expect } = require('./helpers/chai');
-const path = require('path');
+const path = require('node:path');
 const {
   emberInit: _emberInit,
   setUpBlueprintMocha,
@@ -24,7 +23,6 @@ async function emberInit({
 describe(function() {
   this.timeout(5e3);
 
-  // eslint-disable-next-line mocha/no-setup-in-describe
   setUpBlueprintMocha.call(this);
 
   it('works', async function() {
